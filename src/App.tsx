@@ -88,7 +88,6 @@ const SKILL_GROUPS: SkillGroup[] = [
     icon: Server,
     items: [
       { name: "Java", icon: Coffee },
-      { name: "Spring Boot", icon: Server },
       { name: "Node.js", icon: Server },
       { name: "Express.js", icon: Server },
       { name: "REST APIs", icon: Layers },
@@ -279,7 +278,6 @@ const MARQUEE = [
   "TYPESCRIPT",
   "JAVASCRIPT",
   "JAVA",
-  "SPRING BOOT",
   "NODE.JS",
   "POSTGRESQL",
   "TAILWIND CSS",
@@ -562,7 +560,7 @@ export default function Portfolio() {
                     for the interface.
                   </p>
                   <p>
-                    I'm strongest in React.js, Next.js, TypeScript and Java with Spring Boot, with hands-on experience in
+                    I'm strongest in React.js, Next.js, TypeScript, Java and Node.js, with hands-on experience in
                     authentication, REST APIs and database integration. I'm currently deepening my work with Convex,
                     Better Auth and AI-assisted product features.
                   </p>

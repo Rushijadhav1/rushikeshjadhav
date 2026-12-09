@@ -265,7 +265,7 @@ export function AboutPage({ email, projects, skillGroupCount, onWork, onContact 
             </p>
             <p className="ab-rv" data-ab-reveal>
               Every build starts with clear requirements, data modeling, and component structure before writing UI. I
-              pair React.js, Next.js, and TypeScript on the frontend with Node.js, Java and Spring Boot, PostgreSQL,
+              pair React.js, Next.js, and TypeScript on the frontend with Node.js, Java, PostgreSQL,
               Convex, and Better Auth on the backend.
             </p>
             <p className="ab-rv" data-ab-reveal>

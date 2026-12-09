@@ -5,12 +5,12 @@ const ORBIT_ITEMS: { label: string; icon: LucideIcon; position: string }[] = [
   { label: "Next.js", icon: Layers, position: "right" },
   { label: "TypeScript", icon: Braces, position: "bottom" },
   { label: "Java", icon: Coffee, position: "left" },
-  { label: "Spring Boot", icon: Server, position: "lower-right" },
+  { label: "Node.js", icon: Server, position: "lower-right" },
 ];
 
 export function HeroOrbit() {
   return (
-    <div className="hero-orbit" role="img" aria-label="Orbit of React, Next.js, TypeScript, Java and Spring Boot">
+    <div className="hero-orbit" role="img" aria-label="Orbit of React, Next.js, TypeScript, Java and Node.js">
       <div className="orbit-ring orbit-ring-outer" />
       <div className="orbit-ring orbit-ring-inner" />
       <div className="orbit-core">RJ</div>
