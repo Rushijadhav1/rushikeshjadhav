@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { responsiveImageAttrs } from "@/lib/image-url";
 
 export type WorkDetailProject = {
   slug: string;
@@ -64,7 +65,14 @@ export function WorkDetailPage({
       </section>
 
       <section className="wd-stage" aria-label={`${project.title} preview`}>
-        <img src={project.image} alt={`${project.title} visual overview`} />
+        <img
+          {...responsiveImageAttrs(project.image, 1400)}
+          sizes="100vw"
+          alt={`${project.title} visual overview`}
+          loading="eager"
+          decoding="async"
+          fetchPriority="high"
+        />
       </section>
 
       <section className="wd-split" aria-label="Project overview and features">

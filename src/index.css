@@ -1,5 +1,6 @@
 @import "@fontsource/boldonse/latin-400.css";
 @import "@fontsource-variable/inter/wght.css";
+@import "@fontsource-variable/geist/wght.css";
 @import "@fontsource-variable/geist-mono/wght.css";
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -1338,7 +1339,7 @@ input, textarea { font-family: var(--font-body); }
 .ab-cap { position: absolute; top: 0; left: 0; color: var(--muted); font-family: var(--font-mono); font-size: 12px; line-height: 1.6; transition: opacity .15s linear; }
 .ab-cap b { color: var(--ink); font-weight: 600; }
 .ab-frame { position: relative; width: 64%; aspect-ratio: 1600 / 893; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--visual-bg); will-change: width; }
-.ab-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.14); transition: opacity 1.4s cubic-bezier(.16, 1, .3, 1), transform 1.8s cubic-bezier(.16, 1, .3, 1); }
+.ab-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; transform: scale(1.06); transition: transform .85s cubic-bezier(.16, 1, .3, 1); }
 .ab-frame.in img { opacity: 1; transform: scale(1); }
 
 .ab-story { padding: clamp(56px, 7vw, 120px) 0 0; }
@@ -1527,8 +1528,9 @@ html.dark .ah-haze {
   object-fit: contain;
   pointer-events: none;
   opacity: 0;
-  transform: translate3d(calc(-50% + var(--px, 0px)), 48px, 0) rotate(var(--pr, 0deg));
-  transition: transform 1.2s .2s cubic-bezier(.16, 1, .3, 1), opacity .8s .2s ease;
+  opacity: 1;
+  transform: translate3d(calc(-50% + var(--px, 0px)), 24px, 0) rotate(var(--pr, 0deg));
+  transition: transform .65s cubic-bezier(.16, 1, .3, 1);
   will-change: transform;
 }
 .ah-hero.is-in .ah-cut {
@@ -1648,8 +1650,8 @@ html.dark .ah-cta .ah-arw { background: #0a0a0a; color: var(--accent); }
   gap: clamp(14px, 2vh, 24px);
   padding: clamp(22px, 3vh, 34px) clamp(20px, 2vw, 28px);
 }
-.ah-intro { font-size: clamp(19px, 1.45vw, 24px); font-weight: 500; line-height: 1.3; letter-spacing: -.02em; }
-.ah-intro em { font-style: normal; background: var(--accent); color: #0a0a0a; padding: 0 5px; border-radius: 3px; }
+.ah-intro { font-family: "Geist Variable", var(--font-body); font-size: clamp(20px, 1.5vw, 24px); font-weight: 600; line-height: 1.28; letter-spacing: -.03em; color: #141414; }
+.ah-intro em { font-style: normal; font-weight: 700; background: var(--accent); color: #0a0a0a; padding: 1px 6px; border-radius: 4px; }
 .ah-traits { list-style: none; display: flex; flex-direction: column; gap: 8px; color: #4a4a4a; font-size: 13px; }
 .ah-traits li { position: relative; padding-left: 14px; }
 .ah-traits li::before { content: ''; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: #0a0a0a; }
@@ -1888,6 +1890,36 @@ html.dark .ah-cta .ah-arw { background: #0a0a0a; color: var(--accent); }
 @media (max-width: 560px) {
   .info-row { flex-direction: column; gap: 4px; }
   .info-row span { width: auto; }
+}
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: #000000;
+  color: #ffffff;
+  transform: translateY(0);
+  transition: transform .9s cubic-bezier(.76, 0, .24, 1);
+  will-change: transform;
+}
+.page-loader.exiting {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+.page-loader-num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-loader { display: none; }
 }
 
 @theme inline {

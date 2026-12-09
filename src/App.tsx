@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   Atom,
   Braces,
@@ -25,12 +25,14 @@ import {
 import { AboutPage } from "@/components/about-page";
 import { ContactPage } from "@/components/contact-page";
 import { HeroBanner } from "@/components/hero-banner";
+import { PageLoader } from "@/components/page-loader";
 import { ProjectShowcase } from "@/components/project-showcase";
 import { SiteHeader, StatusCard } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { WorkDetailPage } from "@/components/work-detail-page";
 import { WorkPage } from "@/components/work-page";
 import { Badge } from "@/components/ui/badge";
+import { sizedImageUrl } from "@/lib/image-url";
 import {
   initSmoothScroll,
   resizeSmoothScroll,
@@ -247,7 +249,7 @@ const EXPERIENCE = [
   {
     role: "React.js Intern",
     company: "Vighnarajendra Software",
-    year: "Aug 2026 – Present",
+    year: "Aug 2026 – Nov 2026",
     highlights: [
       "Built responsive interfaces with React.js, Next.js, TypeScript, Tailwind CSS and shadcn/ui, shared across ERP, e-commerce and storefront products.",
       "Delivered Vakratunda Book House modules for inventory, procurement, sales, Retail POS, catalogue and homepage CMS, bringing core operations into one system.",
@@ -341,8 +343,26 @@ function getRoutePath(pathname = window.location.pathname): RoutePath {
   return "/";
 }
 
+const PRELOAD_URLS = [
+  "/hero-portrait.webp",
+  "/about-desk.webp",
+  ...PROJECTS.map((project) => sizedImageUrl(project.image, 640)),
+];
+
 export default function Portfolio() {
   const [route, setRoute] = useState<RoutePath>(() => getRoutePath());
+  const [showLoader, setShowLoader] = useState(() => {
+    if (typeof window === "undefined") return false;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+    try {
+      return !window.sessionStorage.getItem("portfolio_loaded");
+    } catch {
+      return true;
+    }
+  });
+  const [heroReady, setHeroReady] = useState(() => !showLoader);
+  const handleRevealStart = useCallback(() => setHeroReady(true), []);
+  const handleLoaderComplete = useCallback(() => setShowLoader(false), []);
   const isHome = route === "/";
   const isWorkRoute = route === "/work" || route.startsWith("/work/");
   const activeProjectIndex = route.startsWith("/work/")
@@ -469,6 +489,13 @@ export default function Portfolio() {
 
   return (
     <>
+      {showLoader && (
+        <PageLoader
+          preloadUrls={PRELOAD_URLS}
+          onRevealStart={handleRevealStart}
+          onComplete={handleLoaderComplete}
+        />
+      )}
       <a className="skip-link" href={skipTarget}>Skip to content</a>
 
       <SiteHeader
@@ -505,6 +532,7 @@ export default function Portfolio() {
         <main>
         <HeroBanner
           resume={RESUME}
+          active={heroReady}
           onProjects={() => goTo("featured-projects")}
           onContact={openContact}
         />

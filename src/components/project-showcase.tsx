@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { responsiveImageAttrs } from "@/lib/image-url";
 
 type ShowcaseProject = {
   title: string;
@@ -96,7 +97,13 @@ export function ProjectShowcase({ projects, onWork }: ProjectShowcaseProps) {
                   <span>{project.mark}</span>
                 </div>
                 <div className="showcase-card-visual">
-                  <img src={project.image} alt={`${project.title} preview`} loading="lazy" />
+                  <img
+                    {...responsiveImageAttrs(project.image, 640)}
+                    sizes="(max-width: 700px) 78vw, 340px"
+                    alt={`${project.title} preview`}
+                    loading="eager"
+                    decoding="async"
+                  />
                 </div>
                 <h3 className="showcase-card-title">{project.title}</h3>
                 <div className="showcase-card-links">

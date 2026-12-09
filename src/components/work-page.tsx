@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { resizeSmoothScroll, scrollToPosition } from "@/lib/smooth-scroll";
+import { responsiveImageAttrs } from "@/lib/image-url";
 
 export type WorkProject = {
   slug: string;
@@ -217,7 +218,14 @@ export function WorkPage({ projects, onOpenProject }: WorkPageProps) {
               </div>
 
               <div className="work-row-media">
-                <img src={project.image} alt={`${project.title} project preview`} loading="lazy" />
+                <img
+                  {...responsiveImageAttrs(project.image, 900)}
+                  sizes="(max-width: 767px) 92vw, 48vw"
+                  alt={`${project.title} project preview`}
+                  loading={index < 2 ? "eager" : "lazy"}
+                  decoding="async"
+                  fetchPriority={index === 0 ? "high" : "auto"}
+                />
                 <span className="work-row-badge" aria-hidden="true">{project.mark}</span>
               </div>
             </div>
@@ -254,7 +262,14 @@ export function WorkPage({ projects, onOpenProject }: WorkPageProps) {
                   </a>
                 </div>
                 <div className="work-row-media">
-                  <img src={project.image} alt={`${project.title} project preview`} loading="lazy" />
+                  <img
+                    {...responsiveImageAttrs(project.image, 900)}
+                    sizes="(max-width: 767px) 92vw, 48vw"
+                    alt={`${project.title} project preview`}
+                    loading={index < 2 ? "eager" : "lazy"}
+                    decoding="async"
+                    fetchPriority={index === 0 ? "high" : "auto"}
+                  />
                   <span className="work-row-badge" aria-hidden="true">{project.mark}</span>
                 </div>
                 <div className="work-geo-mobile" aria-hidden="true">

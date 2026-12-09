@@ -16,11 +16,11 @@ type AboutPageProps = {
 
 // Placeholder stock photos from Unsplash; replace with personal studio/portrait photos later.
 const ABOUT_IMAGES = {
-  desk: "/about-desk.jpg",
-  sketch: "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=900&q=80",
-  layout: "/about-code.jpg",
-  collab: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80",
-  closing: "/about-portrait.jpg",
+  desk: "/about-desk.webp",
+  sketch: "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fm=webp&fit=crop&w=800&q=78",
+  layout: "/about-code.webp",
+  collab: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fm=webp&fit=crop&w=800&q=78",
+  closing: "/about-portrait.webp",
 };
 
 const STACK_KEYS = [
@@ -239,7 +239,11 @@ export function AboutPage({ email, projects, skillGroupCount, onWork, onContact 
             <div className={`ab-frame ${heroReady ? "in" : ""}`} ref={frameRef}>
               <img
                 src={ABOUT_IMAGES.desk}
+                width={1440}
+                height={812}
                 alt="Rushikesh working at his developer workstation building SafarOrbit"
+                loading="eager"
+                decoding="async"
                 fetchPriority="high"
               />
             </div>

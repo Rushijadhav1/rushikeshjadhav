@@ -6,21 +6,23 @@ type HeroBannerProps = {
     view: string;
     download: string;
   };
+  active?: boolean;
   onProjects: () => void;
   onContact: () => void;
 };
 
 const NAME_LETTERS = "RUSHIKESH".split("");
 
-export function HeroBanner({ resume, onProjects, onContact }: HeroBannerProps) {
+export function HeroBanner({ resume, active = true, onProjects, onContact }: HeroBannerProps) {
   const heroRef = useRef<HTMLDivElement>(null);
   const portraitRef = useRef<HTMLImageElement>(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    if (!active) return;
     const frame = requestAnimationFrame(() => setReady(true));
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [active]);
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -95,8 +97,12 @@ export function HeroBanner({ resume, onProjects, onContact }: HeroBannerProps) {
           <img
             ref={portraitRef}
             className="ah-cut"
-            src="/hero-portrait.png"
+            src="/hero-portrait.webp"
+            width={960}
+            height={1050}
             alt="Illustrated portrait of Rushikesh Jadhav"
+            loading="eager"
+            decoding="sync"
             fetchPriority="high"
           />
 
