@@ -480,7 +480,7 @@ export default function Portfolio() {
         onWork={openWork}
         onToggleTheme={toggleTheme}
       />
-      {(!isHome || pastHero) && <StatusCard />}
+      {(!isHome || pastHero) && route !== "/contact" && <StatusCard />}
 
       {activeProject ? (
         <WorkDetailPage

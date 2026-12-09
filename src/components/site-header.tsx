@@ -198,8 +198,26 @@ export function SiteHeader({ items, activeId, scrolled, theme, onNavigate, onWor
 }
 
 export function StatusCard() {
+  const [footerVisible, setFooterVisible] = useState(false);
+
+  useEffect(() => {
+    const footer = document.querySelector(".site-footer");
+    if (!footer) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setFooterVisible(entry.isIntersecting),
+      { threshold: 0.04 },
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="status-card" aria-label="Availability status">
+    <div
+      className={`status-card ${footerVisible ? "status-card-hidden" : ""}`}
+      aria-label="Availability status"
+      aria-hidden={footerVisible}
+    >
+      <span className="dot" aria-hidden="true" />
       <span className="status-card-main">Available for opportunities</span>
     </div>
   );
