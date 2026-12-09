@@ -1,10 +1,13 @@
-FROM node:20
+FROM node:22-alpine
 
-WORKDIR /myapp
+WORKDIR /app
 
-COPY . . 
+COPY package.json package-lock.json ./
+RUN npm ci
 
-RUN npm install
+COPY . .
+RUN npm run build
 
+EXPOSE 4173
 
-CMD ["npm", "start"]
+CMD ["npm", "run", "preview", "--", "--host", "0.0.0.0"]

@@ -309,9 +309,7 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
   );
 }
 
-function SectionHeading({ number, label, title, accent, note }: {
-  number: string;
-  label: string;
+function SectionHeading({ title, accent, note }: {
   title: string;
   accent?: string;
   note: string;
@@ -320,7 +318,6 @@ function SectionHeading({ number, label, title, accent, note }: {
     <Reveal>
       <div className="section-head">
         <div>
-          <div className="eyebrow" style={{ marginBottom: 12 }}>{number} / {label}</div>
           <h2 className="section-title">{title}{accent && <> <em>{accent}</em></>}</h2>
         </div>
         <p className="section-note">{note}</p>
@@ -489,8 +486,6 @@ export default function Portfolio() {
         <WorkDetailPage
           project={activeProject}
           nextProject={PROJECTS[(activeProjectIndex + 1) % PROJECTS.length]}
-          index={activeProjectIndex}
-          total={PROJECTS.length}
           onBack={openWork}
           onOpenProject={openWorkProject}
         />
@@ -525,8 +520,6 @@ export default function Portfolio() {
         <section className="section" id="about">
           <div className="wrap">
             <SectionHeading
-              number="01"
-              label="About"
               title="The person"
               accent="behind"
               note="Clean code, sharp design, and a healthy obsession with the details."
@@ -551,7 +544,6 @@ export default function Portfolio() {
 
               <Reveal>
                 <div>
-                  <div className="timeline-title">At a glance</div>
                   <div className="info-list">
                     <div className="info-row"><span>Location</span><b>Pune, Maharashtra, India</b></div>
                     <div className="info-row"><span>Role</span><b>Software Developer</b></div>
@@ -569,8 +561,6 @@ export default function Portfolio() {
         <section className="section" id="tech-stack">
           <div className="wrap">
             <SectionHeading
-              number="02"
-              label="Tech Stack"
               title="Tech"
               accent="stack"
               note="Grouped by discipline — only the tools I've actually used in shipped work."
@@ -604,15 +594,12 @@ export default function Portfolio() {
         <section className="section" id="experience">
           <div className="wrap">
             <SectionHeading
-              number="04"
-              label="Experience"
               title="Where I've"
               accent="worked"
               note="Internships where I shipped real product work, not just assignments."
             />
 
             <Reveal>
-              <div className="timeline-title">Experience</div>
               {EXPERIENCE.map((item) => (
                 <div className="timeline-item" key={item.role}>
                   <small>{item.year}</small>
@@ -635,14 +622,11 @@ export default function Portfolio() {
         <section className="section" id="education">
           <div className="wrap">
             <SectionHeading
-              number="05"
-              label="Education"
               title="Education"
               note="Academics that built the foundation for the work above."
             />
 
             <Reveal>
-              <div className="timeline-title">Education</div>
               {EDUCATION.map((item, index) => (
                 <div className={`timeline-item ${index === 0 ? "education-lead" : ""}`} key={item.degree}>
                   <small>{item.year}</small>

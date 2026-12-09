@@ -141,7 +141,6 @@ export function HeroBanner({ resume, onProjects, onContact }: HeroBannerProps) {
             </p>
 
             <div className="ah-cv">
-              <p className="ah-cv-label">Résumé</p>
               <div className="ah-cv-card">
                 <div className="ah-cv-tx">
                   <b>Rushikesh Jadhav</b>
@@ -162,10 +161,6 @@ export function HeroBanner({ resume, onProjects, onContact }: HeroBannerProps) {
 
             <div className="ah-pfoot">
               <div className="ah-avail">
-                <p className="ah-label">
-                  <span className="dot" aria-hidden="true" />
-                  Available for work
-                </p>
                 <p className="ah-when">Full-time · Remote / Hybrid · 2026</p>
               </div>
             </div>

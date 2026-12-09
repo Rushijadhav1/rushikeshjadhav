@@ -200,7 +200,6 @@ export function SiteHeader({ items, activeId, scrolled, theme, onNavigate, onWor
 export function StatusCard() {
   return (
     <div className="status-card" aria-label="Availability status">
-      <span className="status-card-time">OPEN TO WORK · 2026</span>
       <span className="status-card-main">Available for opportunities</span>
     </div>
   );

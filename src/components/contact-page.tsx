@@ -11,13 +11,10 @@ type ContactPageProps = {
 export function ContactPage({ email, github, linkedin, phone }: ContactPageProps) {
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
   const [sent, setSent] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
-  const submitTimer = useRef<number | null>(null);
   const copyTimer = useRef<number | null>(null);
 
   useEffect(() => () => {
-    if (submitTimer.current !== null) window.clearTimeout(submitTimer.current);
     if (copyTimer.current !== null) window.clearTimeout(copyTimer.current);
   }, []);
 
@@ -34,18 +31,21 @@ export function ContactPage({ email, github, linkedin, phone }: ContactPageProps
 
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmitting(true);
-    submitTimer.current = window.setTimeout(() => {
-      setSubmitting(false);
-      setSent(true);
-    }, 650);
+    const subject = formData.subject.trim();
+    const body = [
+      `Name: ${formData.name.trim()}`,
+      `Email: ${formData.email.trim()}`,
+      "",
+      formData.message.trim(),
+    ].join("\n");
+    setSent(true);
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
     <main className="contact-page">
       <section className="contact-hero">
         <div className="wrap">
-          <div className="eyebrow">Contact / Available 2026</div>
           <h1 className="contact-hero-title" id="contact-title">
             <span className="contact-hero-muted">Have a project in mind, a role to discuss, </span>
             <span>or want to build together?</span>
@@ -114,8 +114,11 @@ export function ContactPage({ email, github, linkedin, phone }: ContactPageProps
               {sent ? (
                 <div className="sent" role="status">
                   <Check className="size-8" />
-                  <span>Message received</span>
-                  <p>Thanks for reaching out — I'll reply within 24 hours.</p>
+                  <span>Email draft opened</span>
+                  <p>
+                    Your email app should open with the message filled in — press send there to reach me.
+                    If nothing opened, <a href={`mailto:${email}`}>email {email} directly</a>.
+                  </p>
                   <button
                     type="button"
                     className="contact-reset-btn"
@@ -124,7 +127,7 @@ export function ContactPage({ email, github, linkedin, phone }: ContactPageProps
                       setFormData({ name: "", email: "", subject: "", message: "" });
                     }}
                   >
-                    Send another message
+                    Write another message
                   </button>
                 </div>
               ) : (
@@ -180,18 +183,11 @@ export function ContactPage({ email, github, linkedin, phone }: ContactPageProps
                   <button
                     type="submit"
                     className="contact-submit text-swap"
-                    disabled={submitting}
-                    aria-label={submitting ? "Sending message" : "Send message"}
+                    aria-label="Open email app with your message"
                   >
-                    <span className="text-swap-sizer" aria-hidden="true">
-                      {submitting ? "SENDING..." : "SEND MESSAGE →"}
-                    </span>
-                    <span className="text-swap-front" aria-hidden="true">
-                      {submitting ? "SENDING..." : "SEND MESSAGE →"}
-                    </span>
-                    <span className="text-swap-back" aria-hidden="true">
-                      {submitting ? "SENDING..." : "LET'S BUILD ↗"}
-                    </span>
+                    <span className="text-swap-sizer" aria-hidden="true">OPEN EMAIL →</span>
+                    <span className="text-swap-front" aria-hidden="true">OPEN EMAIL →</span>
+                    <span className="text-swap-back" aria-hidden="true">LET'S TALK ↗</span>
                   </button>
                 </form>
               )}

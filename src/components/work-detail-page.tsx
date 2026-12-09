@@ -16,8 +16,6 @@ export type WorkDetailProject = {
 type WorkDetailPageProps = {
   project: WorkDetailProject;
   nextProject: WorkDetailProject;
-  index: number;
-  total: number;
   onBack: () => void;
   onOpenProject: (slug: string) => void;
 };
@@ -25,8 +23,6 @@ type WorkDetailPageProps = {
 export function WorkDetailPage({
   project,
   nextProject,
-  index,
-  total,
   onBack,
   onOpenProject,
 }: WorkDetailPageProps) {
@@ -45,10 +41,6 @@ export function WorkDetailPage({
           <ArrowLeft className="size-3.5" aria-hidden="true" />
           <span>All work</span>
         </a>
-
-        <span className="wd-eyebrow">
-          {String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")} · {project.mark}
-        </span>
 
         <h1 className="type-h2 wd-title" id="work-detail-title">
           {project.title}
@@ -97,7 +89,6 @@ export function WorkDetailPage({
         <div className="wd-right">
           <div className="wd-metric-row wd-metric-head">
             <span className="wd-sublabel">Core features &amp; engineering challenge</span>
-            <span className="wd-count">{String(project.features.length).padStart(2, "0")} highlights</span>
           </div>
 
           {project.features.map((feature, featureIndex) => (
@@ -106,7 +97,6 @@ export function WorkDetailPage({
                 <span className="wd-feature-num">{String(featureIndex + 1).padStart(2, "0")}</span>
                 <p className="wd-feature-text">{feature}</p>
               </div>
-              <span className="wd-feature-tag">Shipped</span>
             </div>
           ))}
 
@@ -115,7 +105,6 @@ export function WorkDetailPage({
               <span className="wd-feature-num">Challenge</span>
               <p className="wd-feature-text">{project.challenge}</p>
             </div>
-            <span className="wd-feature-tag">Architecture</span>
           </div>
         </div>
       </section>

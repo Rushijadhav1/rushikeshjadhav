@@ -98,7 +98,6 @@ export function SiteFooter({ items, email, github, linkedin, phone, onNavigate }
 
         <div className="footer-grid">
           <div className="footer-mail">
-            <span className="footer-eyebrow">Say hello</span>
             <a href={`mailto:${email}`} className="footer-big">
               <span>{email}</span>
               <span className="footer-big-ar" aria-hidden="true">

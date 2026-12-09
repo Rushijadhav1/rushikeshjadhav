@@ -21,7 +21,6 @@ export function ProjectShowcase({ projects, onWork }: ProjectShowcaseProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const giantRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const [progress, setProgress] = useState(0);
   const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 981px)").matches);
   const [reduced, setReduced] = useState(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
@@ -65,7 +64,6 @@ export function ProjectShowcase({ projects, onWork }: ProjectShowcaseProps) {
         : endShift * (2 * ratio - 1);
       track.style.transform = `translate3d(${trackShift}vw, 0, 0)`;
       giant.style.transform = `translate3d(${giantShift}px, 0, 0)`;
-      setProgress(Math.round(ratio * 100) / 100);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -82,8 +80,6 @@ export function ProjectShowcase({ projects, onWork }: ProjectShowcaseProps) {
       giant.style.transform = "";
     };
   }, [wide, reduced]);
-
-  const current = Math.min(projects.length, Math.floor(progress * projects.length) + 1);
 
   return (
     <section className="section showcase-section" id="featured-projects" aria-label="Ideas Into Reality">
@@ -112,7 +108,6 @@ export function ProjectShowcase({ projects, onWork }: ProjectShowcaseProps) {
           </div>
 
           <div className="showcase-bottom">
-            <span className="showcase-count">0{current} / 0{projects.length}</span>
             <a
               className="showcase-cta text-swap"
               href="/work"
