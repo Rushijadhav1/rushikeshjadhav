@@ -167,7 +167,7 @@ export function HeroBanner({ resume, active = true, onProjects, onContact }: Her
 
             <div className="ah-pfoot">
               <div className="ah-avail">
-                <p className="ah-when">Full-time · Remote / Hybrid · 2026</p>
+                <p className="ah-when">Full-time · Remote / Hybrid · {new Date().getFullYear()}</p>
               </div>
             </div>
           </div>

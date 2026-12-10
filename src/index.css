@@ -1630,6 +1630,9 @@ html.dark .ah-cta .ah-arw { background: #0a0a0a; color: var(--accent); }
   top: 14px;
   right: 14px;
   bottom: 14px;
+  margin-block: auto;
+  height: fit-content;
+  max-height: calc(100% - 28px);
   z-index: 5;
   width: clamp(320px, 26%, 430px);
   border-radius: 16px;
@@ -1647,15 +1650,15 @@ html.dark .ah-cta .ah-arw { background: #0a0a0a; color: var(--accent); }
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: clamp(14px, 2vh, 24px);
-  padding: clamp(22px, 3vh, 34px) clamp(20px, 2vw, 28px);
+  gap: clamp(20px, 2.8vh, 30px);
+  padding: clamp(24px, 3vh, 32px) clamp(22px, 2.2vw, 30px);
 }
 .ah-intro { font-family: "Geist Variable", var(--font-body); font-size: clamp(20px, 1.5vw, 24px); font-weight: 600; line-height: 1.28; letter-spacing: -.03em; color: #141414; }
 .ah-intro em { font-style: normal; font-weight: 700; background: var(--accent); color: #0a0a0a; padding: 1px 6px; border-radius: 4px; }
 .ah-traits { list-style: none; display: flex; flex-direction: column; gap: 8px; color: #4a4a4a; font-size: 13px; }
 .ah-traits li { position: relative; padding-left: 14px; }
 .ah-traits li::before { content: ''; position: absolute; left: 0; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: #0a0a0a; }
-.ah-cv { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+.ah-cv { margin-top: 0; display: flex; flex-direction: column; gap: 8px; }
 
 .ah-cv-card { display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 12px; background: #f3f3ee; border: 1px solid rgba(0, 0, 0, .08); }
 .ah-cv-tx { display: flex; flex-direction: column; gap: 2px; }
@@ -1698,7 +1701,7 @@ html.dark .ah-cta .ah-arw { background: #0a0a0a; color: var(--accent); }
   .ah-cut { position: relative; left: auto; bottom: auto; max-width: 100%; margin: 12px auto -12px; height: clamp(280px, 68vw, 430px); transform: translate3d(0, 20px, 0); }
   .ah-hero.is-in .ah-cut { transform: none; }
   .ah-lede { position: static; max-width: none; margin-top: 0; padding-top: 16px; border-top: 1px solid rgba(128, 128, 128, .25); }
-  .ah-panel { position: static; width: calc(100% - 20px); margin: 0 10px 10px; transform: none; }
+  .ah-panel { position: static; width: calc(100% - 20px); height: auto; margin: 0 10px 10px; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ah-glow { animation: none; }

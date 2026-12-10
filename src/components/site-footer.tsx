@@ -30,6 +30,7 @@ export function SiteFooter({ items, email, github, linkedin, phone, onNavigate }
   const [hoverIdx, setHoverIdx] = useState<number | null>(null);
 
   const sectionLinks = items.filter((item) => item.id !== "about" && item.id !== "contact");
+  const currentYear = new Date().getFullYear();
 
   useEffect(() => {
     const footer = footerRef.current;
@@ -108,7 +109,7 @@ export function SiteFooter({ items, email, github, linkedin, phone, onNavigate }
             <div className="footer-now">
               <p>
                 <span className="dot" aria-hidden="true" />
-                Available for opportunities · 2026
+                Available for opportunities · {currentYear}
               </p>
               <span>Pune, India · Remote / Hybrid</span>
             </div>
@@ -181,7 +182,7 @@ export function SiteFooter({ items, email, github, linkedin, phone, onNavigate }
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Rushikesh Jadhav</span>
+          <span>© {currentYear} Rushikesh Jadhav</span>
           <span>Built with React + TypeScript</span>
           <button type="button" onClick={() => scrollToPosition(0)}>
             Back to top ↑

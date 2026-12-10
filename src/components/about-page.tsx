@@ -402,7 +402,7 @@ export function AboutPage({ email, projects, skillGroupCount, onWork, onContact 
 
               <span className="ab-cl-meta">
                 <span className="dot" />
-                <b>Available for opportunities · 2026</b>
+                <b>Available for opportunities · {new Date().getFullYear()}</b>
                 <br />
                 <a href={`mailto:${email}`}>{email}</a>
               </span>
