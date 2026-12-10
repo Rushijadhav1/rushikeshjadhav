@@ -171,53 +171,6 @@ const PROJECTS: Project[] = [
     live: "http://campusfix-web-479887547008.s3-website.ap-south-1.amazonaws.com",
     github: "https://github.com/Rushekesh01/CampusFix",
   },
-  {
-    slug: "vakratunda-book-house-erp",
-    title: "Vakratunda Book House ERP",
-    problem: "A growing book house needed inventory, procurement, sales and retail operations in one place instead of scattered spreadsheets.",
-    tech: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"],
-    features: [
-      "Inventory and procurement modules for day-to-day stock control.",
-      "Sales and Retail POS workflows for counter and online orders.",
-      "Catalogue management for a large, frequently changing book list.",
-      "Homepage CMS for merchandising and promotions.",
-    ],
-    challenge: "Keeping catalogue and stock information consistent across ERP and e-commerce modules.",
-    mark: "ERP",
-    image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1400&q=80",
-    github: GITHUB,
-  },
-  {
-    slug: "juvel-admin",
-    title: "Juvel Admin",
-    problem: "The merchandising team at Juvel by Mahendra Jewellers needed one place to manage products, orders, inventory and promotions without developer help.",
-    tech: ["React.js", "Next.js", "TypeScript", "Convex", "Better Auth", "shadcn/ui"],
-    features: [
-      "Product and order management screens.",
-      "Inventory and promotion controls.",
-      "Homepage management for campaigns and featured collections.",
-      "Responsive admin layouts built with reusable components.",
-    ],
-    challenge: "Making dense administrative screens stay clear and usable on smaller displays.",
-    mark: "ADMIN PANEL",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
-    github: GITHUB,
-  },
-  {
-    slug: "mahendra-jewellers",
-    title: "Mahendra Jewellers",
-    problem: "A jewellery brand needed a polished, mobile-friendly storefront that gives its catalogue the presentation it deserves.",
-    tech: ["React.js", "Next.js", "TypeScript", "Tailwind CSS"],
-    features: [
-      "Responsive layouts across mobile, tablet and desktop.",
-      "Product galleries for image-heavy collections.",
-      "Subtle animations and smooth page transitions.",
-    ],
-    challenge: "Keeping image-heavy galleries smooth without losing visual detail.",
-    mark: "WEBSITE",
-    image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1400&q=80",
-    github: GITHUB,
-  },
 ];
 
 const EDUCATION = [
@@ -251,9 +204,6 @@ const EXPERIENCE = [
     year: "Aug 2026 – Nov 2026",
     highlights: [
       "Built responsive interfaces with React.js, Next.js, TypeScript, Tailwind CSS and shadcn/ui, shared across ERP, e-commerce and storefront products.",
-      "Delivered Vakratunda Book House modules for inventory, procurement, sales, Retail POS, catalogue and homepage CMS, bringing core operations into one system.",
-      "Created Juvel's admin screens for product, order, inventory, promotion and homepage management, letting non-technical staff run merchandising.",
-      "Developed the Mahendra Jewellers site with responsive layouts, product galleries, animations and page transitions.",
       "Connected application workflows to Convex and Better Auth, with Git and GitHub for version control.",
     ],
     tech: ["React.js", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "Convex", "Better Auth", "Git", "GitHub"],
