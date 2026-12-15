@@ -183,7 +183,6 @@ export function SiteFooter({ items, email, github, linkedin, phone, onNavigate }
 
         <div className="footer-bottom">
           <span>© {currentYear} Rushikesh Jadhav</span>
-          <span>Built with React + TypeScript</span>
           <button type="button" onClick={() => scrollToPosition(0)}>
             Back to top ↑
           </button>
