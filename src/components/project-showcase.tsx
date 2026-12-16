@@ -20,6 +20,7 @@ type ProjectShowcaseProps = {
 
 export function ProjectShowcase({ projects, onWork }: ProjectShowcaseProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
   const giantRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [wide, setWide] = useState(() => typeof window !== "undefined" && window.matchMedia("(min-width: 981px)").matches);
@@ -41,51 +42,67 @@ export function ProjectShowcase({ projects, onWork }: ProjectShowcaseProps) {
   }, []);
 
   useEffect(() => {
-    if (!wide || reduced) return;
+    if (reduced) return;
     const wrap = wrapRef.current;
+    const sticky = stickyRef.current;
     const track = trackRef.current;
     const giant = giantRef.current;
-    if (!wrap || !track || !giant) return;
+    if (!wrap || !sticky || !track || !giant) return;
 
     let frame = 0;
     const update = () => {
       frame = 0;
       const rect = wrap.getBoundingClientRect();
-      const total = Math.max(1, rect.height - window.innerHeight);
+      const stickyHeight = sticky.offsetHeight || window.innerHeight;
+      const total = Math.max(1, rect.height - stickyHeight);
       const ratio = Math.min(1, Math.max(0, -rect.top / total));
-      const trackShift = (2 * ratio - 1) * 40;
-      const startShift = window.innerWidth * 0.2;
-      const life = giant.querySelector<HTMLElement>("[data-life]");
-      const lifeCenter = life
-        ? life.getBoundingClientRect().left - giant.getBoundingClientRect().left + life.getBoundingClientRect().width / 2
-        : giant.scrollWidth / 2;
-      const endShift = window.innerWidth / 2 - lifeCenter;
-      const giantShift = ratio <= 0.5
-        ? startShift * (1 - 2 * ratio)
-        : endShift * (2 * ratio - 1);
-      track.style.transform = `translate3d(${trackShift}vw, 0, 0)`;
-      giant.style.transform = `translate3d(${giantShift}px, 0, 0)`;
+
+      if (wide) {
+        const trackShift = (2 * ratio - 1) * 40;
+        const startShift = window.innerWidth * 0.2;
+        const life = giant.querySelector<HTMLElement>("[data-life]");
+        const lifeCenter = life
+          ? life.getBoundingClientRect().left - giant.getBoundingClientRect().left + life.getBoundingClientRect().width / 2
+          : giant.scrollWidth / 2;
+        const endShift = window.innerWidth / 2 - lifeCenter;
+        const giantShift = ratio <= 0.5
+          ? startShift * (1 - 2 * ratio)
+          : endShift * (2 * ratio - 1);
+        track.style.transform = `translate3d(${trackShift}vw, 0, 0)`;
+        giant.style.transform = `translate3d(${giantShift}px, 0, 0)`;
+        return;
+      }
+
+      const maxShift = Math.max(0, track.scrollWidth - sticky.clientWidth);
+      const trackShiftPx = -ratio * maxShift;
+      track.style.transform = `translate3d(${trackShiftPx}px, 0, 0)`;
+      giant.style.transform = "";
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
+
+    const resizeObserver = typeof ResizeObserver !== "undefined" ? new ResizeObserver(onScroll) : null;
+    resizeObserver?.observe(track);
+    resizeObserver?.observe(sticky);
 
     frame = requestAnimationFrame(update);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
       if (frame) cancelAnimationFrame(frame);
+      resizeObserver?.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       track.style.transform = "";
       giant.style.transform = "";
     };
-  }, [wide, reduced]);
+  }, [wide, reduced, projects.length]);
 
   return (
     <section className="section showcase-section" id="featured-projects" aria-label="Ideas Into Reality">
       <div className="showcase-viewport-wrap" ref={wrapRef}>
-        <div className="showcase-sticky">
+        <div className="showcase-sticky" ref={stickyRef}>
           <div className="showcase-giant" ref={giantRef} aria-hidden="true">
             IDEAS INTO <span data-life>REALITY</span>
           </div>
