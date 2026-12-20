@@ -44,8 +44,8 @@ const EMAIL = "jrushikesh847@gmail.com";
 const GITHUB = "https://github.com/Rushijadhav1";
 const LINKEDIN = "https://linkedin.com/in/rushi-jadhav534";
 const RESUME = {
-  view: "https://drive.google.com/file/d/1lEd5rJY6GH2Ra_GUHC7VKMMhEdEr5WLv/view?usp=drivesdk",
-  download: "https://drive.google.com/uc?export=download&id=1lEd5rJY6GH2Ra_GUHC7VKMMhEdEr5WLv",
+  view: "https://drive.google.com/file/d/15phFaZt_Fn0Kw21PJkYqFciheLJK0X4u/view?usp=drivesdk",
+  download: "https://drive.google.com/uc?export=download&id=15phFaZt_Fn0Kw21PJkYqFciheLJK0X4u",
 };
 
 const NAV_LINKS = [
